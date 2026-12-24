@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Soad Zihan — Portfolio, Profiles &amp; Work Documents</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --text: #e6ecf5;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 56px 0 44px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block; font-size: 0.82rem; color: var(--accent);
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.2vw, 2.95rem); line-height: 1.15; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); max-width: 740px; margin-bottom: 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border);
+    }
+    .btn-primary { background: var(--accent); color: #071019; border-color: transparent; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+
+    /* Multi-style photo strip in landing header */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .photo-slot {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #172238, #0f1624);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.85rem; padding: 12px; text-align: center;
+      position: relative;
+    }
+    .photo-slot img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .photo-caption { padding: 12px 14px; }
+    .photo-caption strong { display: block; font-size: 0.94rem; }
+    .photo-caption span { color: var(--muted); font-size: 0.8rem; }
+
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.48rem; margin-bottom: 6px; }
+    .desc { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .meta { color: var(--accent); font-size: 0.84rem; font-weight: 600; }
+    .card p, .card li { color: var(--muted); font-size: 0.92rem; }
+    .card ul { padding-left: 18px; }
+    .doc-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+    .pill {
+      display: inline-block; font-size: 0.82rem; padding: 6px 12px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* Modal preview for docs */
+    dialog {
+      margin: auto; max-width: 680px; width: calc(100% - 32px);
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    pre {
+      white-space: pre-wrap; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; font-size: 0.86rem; color: var(--text);
+      max-height: 55vh; overflow: auto;
+    }
+    .close-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    }
+
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 860px) { .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .photo-strip, .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">Md Soad Zihan</a>
+        <div class="nav-links">
+          <a href="#styles">Style Portraits</a>
+          <a href="#documents">Work Documents</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Multi-Style Profile · Verifiable Work Documents · Jashore, BD</div>
+        <h1>Digital Marketing, Ad Operations &amp; E-Commerce Executive</h1>
+        <p class="subtitle">
+          Built for hiring managers and agencies: explore my portraits across four work contexts,
+          inspect operational SOPs and checklists, and download my updated CV.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#documents">Browse Work Documents</a>
+          <a class="btn btn-secondary" href="assets/docs/Md_Soad_Zihan_Resume_2026.docx" download>Download CV (.DOCX)</a>
+          <a class="btn btn-secondary" href="#contact">Contact</a>
+        </div>
+
+        <!-- Landing Header Multi-Style Photo Gallery -->
+        <div class="photo-strip" id="styles">
+          <div class="photo-card">
+            <div class="photo-slot">
+              <img src="assets/photos/style-corporate.jpg" alt="Corporate headshot style" onerror="this.style.display='none'; this.parentNode.innerText='Add assets/photos/style-corporate.jpg';" />
+            </div>
+            <div class="photo-caption">
+              <strong>Executive / Corporate</strong>
+              <span>LinkedIn &amp; Agency Briefs</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-slot">
+              <img src="assets/photos/style-studio.jpg" alt="Studio workspace portrait" onerror="this.style.display='none'; this.parentNode.innerText='Add assets/photos/style-studio.jpg';" />
+            </div>
+            <div class="photo-caption">
+              <strong>Creator &amp; Studio</strong>
+              <span>Content &amp; Campaign Direction</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-slot">
+              <img src="assets/photos/style-ops.jpg" alt="Operations desk portrait" onerror="this.style.display='none'; this.parentNode.innerText='Add assets/photos/style-ops.jpg';" />
+            </div>
+            <div class="photo-caption">
+              <strong>Operations &amp; Analytics</strong>
+              <span>Sheets, Pacing &amp; QA</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-slot">
+              <img src="assets/photos/style-retail.jpg" alt="Client-facing retail portrait" onerror="this.style.display='none'; this.parentNode.innerText='Add assets/photos/style-retail.jpg';" />
+            </div>
+            <div class="photo-caption">
+              <strong>Client &amp; Commerce</strong>
+              <span>Consultative Sales &amp; Leads</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="documents">
+      <div class="container">
+        <h2>Work Documents &amp; Proof Vault</h2>
+        <p class="desc">Preview SOPs, checklists, and frameworks directly in the browser or download for offline review.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="meta">RESUME / CV</div>
+            <h3>Md Soad Zihan — CV (2026)</h3>
+            <p>Cleaned, ATS-friendly resume covering SEBPO, JIMS, My Outsourcing Limited, Aarong, and MBA credentials.</p>
+            <div class="doc-actions">
+              <a class="pill" href="assets/docs/Md_Soad_Zihan_Resume_2026.docx" download>Download DOCX</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="meta">AD OPS SOP</div>
+            <h3>SEBPO Campaign &amp; Policy QA Checklist</h3>
+            <p>Pre-launch tracking audit, policy compliance gates, and budget variance monitoring steps.</p>
+            <div class="doc-actions">
+              <button class="pill" type="button" onclick="openDoc('SEBPO Ad Ops QA Checklist', 'assets/docs/SEBPO_Ad_Ops_QA_Checklist.md')">Preview Doc</button>
+              <a class="pill" href="assets/docs/SEBPO_Ad_Ops_QA_Checklist.md" download>Download MD</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="meta">E-COMMERCE MODEL</div>
+            <h3>Affordeal Unit Economics &amp; Lead Notes</h3>
+            <p>Landed-cost structure (sourcing, per-kg air/sea, courier, margins) and inquiry-to-sheet flow.</p>
+            <div class="doc-actions">
+              <button class="pill" type="button" onclick="openDoc('Affordeal Unit Economics', 'assets/docs/Affordeal_Unit_Economics_Framework.md')">Preview Doc</button>
+              <a class="pill" href="assets/docs/Affordeal_Unit_Economics_Framework.md" download>Download MD</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="meta">CATALOG &amp; SUPPORT</div>
+            <h3>K.M Enterprise &amp; Motolube Catalog SOP</h3>
+            <p>Standardized lubricant/parts fitment records, inquiry handling, and dispatch tracking.</p>
+            <div class="doc-actions">
+              <button class="pill" type="button" onclick="openDoc('Motolube & K.M Catalog SOP', 'assets/docs/Motolube_KM_Catalog_SOP.md')">Preview Doc</button>
+              <a class="pill" href="assets/docs/Motolube_KM_Catalog_SOP.md" download>Download MD</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2>Experience Highlights</h2>
+        <p class="desc">Concise background summary alongside the document vault.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="meta">04/2024 – 06/2025</div>
+            <h3>SEBPO — Executive (Customer Support &amp; Digital Marketing)</h3>
+            <ul>
+              <li>Campaign setup, tracking, monitoring, troubleshooting, reporting, and budget pacing.</li>
+              <li>Ad policy compliance and Google Suite database upkeep.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="meta">01/2023 – 10/2023</div>
+            <h3>JIMS Overseas Education Center — Support &amp; Google Ads</h3>
+            <ul>
+              <li>Google Ads support, admissions tracking, client consultation, and Excel/Word records.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="card">
+          <h2>Direct Contact</h2>
+          <p>Airport Road, Puratan Kashba, Jashore Sadar 7400 · <a href="mailto:zmdsoad@gmail.com">zmdsoad@gmail.com</a> · +880 1650187775 / +880 1711316753</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="docModal">
+    <div class="dialog-head">
+      <strong id="docTitle">Document Preview</strong>
+      <button class="close-btn" type="button" onclick="document.getElementById('docModal').close()">Close</button>
+    </div>
+    <pre id="docBody">Loading...</pre>
+  </dialog>
+
+  <footer>
+    <div class="container">© 2026 Md Soad Zihan · Ready for GitHub Pages &amp; Vercel</div>
+  </footer>
+
+  <script>
+    async function openDoc(title, path) {
+      const modal = document.getElementById('docModal');
+      document.getElementById('docTitle').textContent = title;
+      document.getElementById('docBody').textContent = 'Loading...';
+      modal.showModal();
+      try {
+        const res = await fetch(path);
+        document.getElementById('docBody').textContent = res.ok ? await res.text() : 'Could not load file.';
+      } catch (e) {
+        document.getElementById('docBody').textContent = 'Open locally via a static server or GitHub Pages to preview.';
+      }
+    }
+  </script>
+</body>
+</html>
